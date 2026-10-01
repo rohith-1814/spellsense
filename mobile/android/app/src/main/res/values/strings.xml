@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">SpellSense</string>
+    <string name="accessibility_service_label">SpellSense live corrections</string>
+    <string name="accessibility_service_description">With your permission, SpellSense checks text in the focused editable field after you type. Password fields are excluded. Text is sent to your configured SpellSense correction server; it is not screen-recorded.</string>
+</resources>
