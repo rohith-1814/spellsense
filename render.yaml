@@ -1,0 +1,47 @@
+services:
+  - type: web
+    name: spellsense-api
+    runtime: python
+    region: singapore
+    plan: starter
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: DATABASE_PATH
+        value: /var/data/spellsense.db
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-5-mini
+      - key: OLLAMA_ENABLED
+        value: "false"
+      - key: FRONTEND_ORIGIN
+        fromService:
+          type: web
+          name: spellsense-web
+          property: host
+    disk:
+      name: spellsense-data
+      mountPath: /var/data
+      sizeGB: 1
+
+  - type: web
+    name: spellsense-web
+    runtime: node
+    region: singapore
+    plan: starter
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start -- --hostname 0.0.0.0 --port $PORT
+    envVars:
+      - key: NODE_VERSION
+        value: 22.16.0
+      - key: NEXT_PUBLIC_API_URL
+        fromService:
+          type: web
+          name: spellsense-api
+          property: host

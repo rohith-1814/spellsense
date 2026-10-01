@@ -1,0 +1,23 @@
+# Local environment files and credentials
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.local.example
+
+# Local environments, generated data, and caches
+**/venv/
+**/.venv/
+**/__pycache__/
+**/.pytest_cache/
+**/*.db
+**/*.db-*
+**/node_modules/
+**/.next/
+**/out/
+**/*.tsbuildinfo
+SpellSense-AI/frontend/package-lock.json
+frontend/backend
+
+# Local tooling and operating-system files
+.DS_Store
+Thumbs.db
